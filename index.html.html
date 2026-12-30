@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zaheer, Wrapped</title>
+<meta name="claude:search" content="An interactive career recap and portfolio for Zaheer, a marketing communications leader, in a year-in-review style. Visitors flip a jargon switch, explore headline results, open past roles and filter work samples.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#17124a;--blue:#2b2fd9;--pink:#ff5fa2;--sun:#ffd23f;--mint:#7be0c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#110e2e;--ink:#f3f1ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#110e2e;--ink:#f3f1ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+section,header,footer{padding:clamp(48px,9vw,110px) max(20px,calc((100% - 1040px)/2))}
+h1{font-size:clamp(64px,17vw,210px);line-height:.85;font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(36px,6vw,72px);line-height:1;font-weight:800;letter-spacing:-.02em;margin-bottom:32px}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header{background:var(--blue);color:#fff;min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+header h1 span{display:block;color:var(--sun)}
+.say{font-size:clamp(22px,3.2vw,34px);max-width:24em;line-height:1.3;min-height:4em}
+.pill{border:2px solid currentColor;background:none;border-radius:99px;padding:10px 20px;font-weight:600;text-decoration:none;display:inline-block}
+.pill[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#17124a}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.stat{border:0;text-align:left;color:#17124a;padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.stat b{font-size:clamp(44px,6vw,68px);line-height:1;font-weight:800}
+.stat.wide{grid-column:1/-1}
+.stat i{font-style:normal;font-size:14px;text-decoration:underline}
+details{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:22px 0;font-size:clamp(24px,4vw,44px);font-weight:800}
+summary small{font-size:16px;font-weight:400;align-self:center}
+summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--pink)}
+details ul{padding:0 0 28px 20px;max-width:46em}li{margin-bottom:8px}
+#work{background:var(--sun);color:#17124a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:28px}
+.card{background:#fff;color:#17124a;padding:20px;text-decoration:none;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.card:hover{background:#17124a;color:#fff}.card strong{font-size:20px;line-height:1.2}.card span{font-size:14px}
+#skills .pill{font-size:clamp(18px,2.4vw,26px)}
+footer{background:#17124a;color:#fff}
+</style></head><body>
+<header>
+<h1>Zaheer,<span>Wrapped</span></h1>
+<p>Marcom leader in Chennai. Twenty years of work, 2006 to 2026.</p>
+<p class="say" id="say" aria-live="polite">We leverage synergistic, end-to-end narrative frameworks to operationalise omnichannel value realisation.</p>
+<div class="row"><button class="pill" id="decode" aria-pressed="false">Remove the decoder ring</button><a class="pill" href="#numbers">See the results</a></div>
+</header>
+
+<section id="numbers"><h2>The numbers</h2><div class="stats" id="stats"></div></section>
+
+<section><h2>Where I’ve done it</h2><div id="roles"></div></section>
+
+<section id="work"><h2>See the work</h2><div class="row" id="filters"></div><div class="grid" id="grid"></div>
+<p style="margin-top:28px"><a class="pill" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1LP2uuVwqCCKpk3ZGJCkOvEC_Lc_UgPCY/view?usp=sharing">Open my full work samples file</a></p></section>
+
+<section id="skills"><h2>What I bring</h2><div class="row" id="sk"></div><p style="margin-top:32px">MBA in Systems, University of Madras (2004–2006). BCA, MSCAS Chennai (2001–2004).</p></section>
+
+<footer><h2>If it needs a decoder ring, let’s simplify it.</h2>
+<div class="row"><a class="pill" href="mailto:zaheer842002@gmail.com">zaheer842002@gmail.com</a><a class="pill" target="_blank" rel="noopener" href="https://linkedin.com/in/zaheer21">LinkedIn</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const make=(tag,cls,html,parent)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;parent.append(e);return e};
+const lines=[$('say').textContent,'I turn complicated products into stories buyers understand, so they move faster.'];
+$('decode').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);$('say').textContent=lines[+on];e.target.textContent=on?'Put the jargon back':'Remove the decoder ring'};
+
+[['70K','LinkedIn followers at Tredence, up from 13K in a year','mint',''],
+['DKK 651,770','Annual content spend saved at Grundfos (about USD 102K) by moving creation in-house','sun','wide'],
+['31 → 17','Tredence’s rank in AIM’s best firms for data scientists, 2021 to 2022','pink',''],
+['+2.52%','Open rate uplift for the Industry Division newsletter, with +1.6% CTOR','mint',''],
+['20 years','From management trainee to Head of Communications','pink','']]
+.forEach(([n,t,c,w])=>make('div','stat '+w,`<b>${n}</b><p>${t}</p>`,$('stats')).style.background=`var(--${c})`);
+
+[['Grundfos','Head of Communications, Industry Division · 2024 to present',['Built a global content request-to-execution workflow across markets.','Moved content creation in-house without cutting quality or volume.','Secured thought leadership in Motor India and The Textile Magazine.','Own content strategy and lead generation content for the Industry division.']],
+['Securden','Head of Content Marketing · Aug 2022 to Sep 2024',['Grew organic traffic through new channels, raising product demo sign-ups.','Led a marketing and content team and new product line launches.','Ran distribution across social, email and paid.']],
+['Tredence','Marketing Manager · May 2021 to Jul 2022',['Helped shape the new brand identity and earn GPTW certification.','Headed content and created thought leadership for company leaders.','Built sales enablement with sales and practice teams.']],
+['Zoho','Product Marketing Manager · Mar 2013 to May 2021',['Took a SaaS monitoring tool to market.','Ran global events including AWS re:Invent, Velocity and Cloud Expo.','Handled PR and analysts including Gartner, Forrester and IDC.']],
+['SolarWinds','Product Marketing Specialist · 2012 to 2013',['Wrote guides, white papers and case studies.','Analysed competitors and reworked free tool branding.']],
+['Polaris','Corporate Marketing Specialist · 2008 to 2012',['Opened doors for sales in new geographies and accounts.','Integrated web, inside sales, analyst, event and ABM campaigns.']],
+['Delonti','Marketing Executive · 2007 to 2008',['Built EMEA client relationships and medical tourism campaigns.']],
+['Coastal Energy','Management Trainee · 2006 to 2007',['Handled branding and client growth across South India.']]]
+.forEach(([co,role,pts],i)=>make('details','',`<summary>${co}<small>${role}</small></summary><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`,$('roles')).open=!i);
+
+const S='https://www.securden.com/',T='https://www.tredence.com/',Z='https://www.site24x7.com/',L='https://www.linkedin.com/feed/update/urn:li:activity:',Y='https://youtu.be/';
+const work=[
+['Web pages','PAM for cyber insurance','Securden',S+'privileged-account-manager/pam-for-cyberinsurance.html'],
+['Web pages','PAM for manufacturing','Securden',S+'privileged-account-manager/pam-for-manufacturing.html'],
+['Web pages','Privileged access for MSPs','Securden',S+'msp/privileged-access-management/index.html'],
+['Articles','Customer story: holistic access security','Securden',S+'customer-success-stories/holistic-access-security-across-organization-pam.html'],
+['Articles','The mother of all breaches','Securden',S+'blog/mother-of-all-breaches-password-security.html'],
+['Social','LinkedIn post 1','Tredence',L+'6938808847947964416'],
+['Social','LinkedIn post 2','Tredence',L+'6925811875502772224'],
+['Social','LinkedIn post 3','Tredence',L+'6917769456391766016'],
+['PR and events','50 Best Firms for Data Scientists, 2022','Tredence','https://analyticsindiamag.com/50-best-firms-in-india-for-data-scientists-to-work-for-2022/'],
+['Articles','Analytics and healthcare disparities','Forbes','https://www.forbes.com/sites/forbestechcouncil/2021/07/27/how-a-revamped-data-analytics-approach-can-mitigate-healthcare-disparities/?sh=3ee527063e7b'],
+['Articles','Exploration and exploitation (PDF)','Tredence',T+'assets/pov/exploration-and-exploitation.pdf'],
+['Articles','Introducing the new brand identity','Tredence',T+'blog/introducing-tredences-refreshing-new-brand-identity'],
+...['nHime1YL8zk','CZ3gLQj8NYs','dpagn3ioHgQ','IdJEmpEq7gY','lXhKo9lzyGI'].map((v,i)=>['Video','Brand video '+(i+1),'Tredence',Y+v]),
+['PR and events','IT Briefcase interview','Zoho','http://www.itbriefcase.net/it-briefcase-interview-mobile-website-and-custom-apis-monitoring'],
+['PR and events','AWS re:Invent 2018','Zoho',Z+'blog/lets-meet-at-aws-reinvent-2018'],
+['PR and events','AWS Summit Sydney','Zoho',Z+'blog/let-s-meet-at-aws-summit-sydney'],
+['PR and events','Seminar, Washington 2018','Zoho',Z+'community/seminar-washington-2018'],
+['PR and events','AWS Summit Mumbai 2019','Zoho',Z+'community/aws-summit-mumbai-2019'],
+['PR and events','AWS Summit sponsorship listing','Zoho','http://www.neonicheintegrated.co.in/2019/aws/summit/sponsor/zoho-corp.php'],
+['Articles','Ebook: server best practices','Zoho',Z+'ebook/server-best-practices.pdf'],
+['Articles','What is serverless computing?','Zoho',Z+'blog/what-is-serverless-computing'],
+['Articles','The cloud ecosystem and start-ups','Zoho',Z+'blog/cloud-ecosystem-and-how-start-ups-can-effectively-manage-it'],
+['Articles','Server monitoring best practices','Zoho',Z+'blog/server-monitoring-best-practices'],
+['Articles','Monitoring and the Champions League finals','Zoho',Z+'blog/don-t-let-monitoring-take-a-break-during-the-champions-league-finals-1489611590401'],
+['Articles','Exchange server woes','Zoho',Z+'blog/put-your-exchange-servers-woes-to-rest-24x7-1489611602946']];
+function show(f){
+$('grid').innerHTML='';
+work.filter(w=>f==='All'||w[0]===f).forEach(([k,t,c,u])=>{const a=make('a','card',`<strong>${t}</strong><span>${c}, ${k.toLowerCase().replace('pr ','PR ')}</span>`,$('grid'));a.href=u;a.target='_blank';a.rel='noopener'});
+[...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+}
+['All',...new Set(work.map(w=>w[0]))].forEach(f=>{const b=make('button','pill',`${f} (${work.filter(w=>f==='All'||w[0]===f).length})`,$('filters'));b.dataset.f=f;b.onclick=()=>show(f)});
+$('filters').querySelectorAll('.pill').forEach(b=>b.style.background='');
+show('All');
+['Content strategy and narrative','Customer engagement and advocacy','Brand and thought leadership','Events, PR and analyst relations','Demand generation','Go-to-market and positioning','ABM and digital campaigns','Sales enablement'].forEach(s=>make('span','pill',s,$('sk')));
+</script></body></html>
